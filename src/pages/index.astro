@@ -4,6 +4,9 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { resolveMascot } from '../data/sword-mascot';
+
+const mascot = resolveMascot();
 
 const posts = (await getCollection('blog')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
@@ -48,6 +51,26 @@ const newestPost = posts[0];
 			/* ---------- 头图区 ---------- */
 			.hero {
 				padding: 0 0 1.6em;
+			}
+			.hero-head {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 1.5em;
+			}
+			.hero-title-group {
+				min-width: 0;
+			}
+			.hero-mascot {
+				flex: none;
+				width: 172px;
+				height: 172px;
+				object-fit: contain;
+				user-select: none;
+				transition: transform 0.25s ease;
+			}
+			:global([data-theme='dark']) .hero-mascot {
+				filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.35));
 			}
 			.kicker {
 				display: inline-flex;
@@ -390,6 +413,13 @@ const newestPost = posts[0];
 				.hero {
 					padding-bottom: 2.2em;
 				}
+				.hero-head {
+					gap: 0.75em;
+				}
+				.hero-mascot {
+					width: 72px;
+					height: 72px;
+				}
 				.lede {
 					font-size: 1em;
 				}
@@ -439,8 +469,21 @@ const newestPost = posts[0];
 		<Header />
 		<main id="main" tabindex="-1">
 			<section class="hero">
-				<p class="kicker">学习 · 生活 · 工作</p>
-				<h1>Sword</h1>
+				<div class="hero-head">
+					<div class="hero-title-group">
+						<p class="kicker">学习 · 生活 · 工作</p>
+						<h1>Sword</h1>
+					</div>
+					<img
+						id="hero-mascot"
+						class="hero-mascot"
+						src={`/images/sword/${mascot.key}.webp`}
+						alt={mascot.alt}
+						width="172"
+						height="172"
+						data-mascot={mascot.key}
+					/>
+				</div>
 				<p class="lede">
 					一个还在跟代码互相折磨的大二学生。这里记我学编程踩过的坑和最后的解法、跟着 AI 折腾的日常，还有生活里那些小事。
 				</p>
@@ -559,6 +602,20 @@ const newestPost = posts[0];
 			</p>
 		</main>
 		<Footer />
+		<script>
+			import { MASCOT_META, resolveMascot } from '../data/sword-mascot';
+
+			const img = document.getElementById('hero-mascot');
+			if (img instanceof HTMLImageElement) {
+				const param = new URLSearchParams(window.location.search).get('mascot');
+				const next = param && MASCOT_META[param] ? { key: param, alt: MASCOT_META[param] } : resolveMascot();
+				if (next.key !== img.dataset.mascot) {
+					img.src = `/images/sword/${next.key}.webp`;
+					img.alt = next.alt;
+					img.dataset.mascot = next.key;
+				}
+			}
+		</script>
 	</body>
 </html>
 
