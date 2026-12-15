@@ -24,31 +24,6 @@ const collabProjects = allProjects.filter((p) => p.category === 'collab');
 				margin: auto;
 				padding: 3em 1em 4em;
 			}
-			.list-head {
-				display: flex;
-				align-items: baseline;
-				justify-content: space-between;
-				gap: 1em;
-				margin: 0 0 1.2em;
-				padding-bottom: 0.75em;
-				border-bottom: 1px solid rgb(var(--gray-light));
-			}
-			.list-head h1 {
-				margin: 0;
-				font-size: 1.02em;
-				font-weight: 700;
-				letter-spacing: 0.04em;
-			}
-			.list-head span {
-				color: rgb(var(--gray));
-				font-size: 0.84em;
-			}
-			.lede {
-				margin: 0 0 2.2em;
-				color: rgb(var(--gray));
-				font-size: 0.94em;
-				line-height: 1.7;
-			}
 			h2 {
 				display: flex;
 				align-items: center;
@@ -57,6 +32,9 @@ const collabProjects = allProjects.filter((p) => p.category === 'collab');
 				border-bottom: 1px solid rgb(var(--gray-light));
 				font-size: 1.02em;
 				letter-spacing: 0.04em;
+			}
+			h2:first-of-type {
+				margin-top: 0;
 			}
 			h2::before {
 				content: '';
@@ -68,7 +46,7 @@ const collabProjects = allProjects.filter((p) => p.category === 'collab');
 			}
 			.grid {
 				display: grid;
-				grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+				grid-template-columns: 1fr;
 				gap: 1em;
 				margin: 0;
 				padding: 0;
@@ -153,14 +131,6 @@ const collabProjects = allProjects.filter((p) => p.category === 'collab');
 	<body>
 		<Header />
 		<main id="main" tabindex="-1">
-			<div class="list-head">
-				<h1>作品</h1>
-				<span>{allProjects.length} 个项目 · 仓库信息构建时自动同步</span>
-			</div>
-			<p class="lede">
-				挑了几个自己写过或参与过的项目放在这里。项目介绍和负责的部分手动维护，语言、Star 与更新时间构建时从 GitHub 读取。
-			</p>
-
 			<h2>独立开发</h2>
 			<ul class="grid">
 				{
