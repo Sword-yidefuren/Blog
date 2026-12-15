@@ -59,7 +59,8 @@ const firstPost = posts.at(-1);
 				<h1>文章</h1>
 				<span>
 					{posts.length} 篇 · 从 {firstPost?.data.pubDate.getFullYear()} 年
-					{firstPost ? firstPost.data.pubDate.getMonth() + 1 : ''} 月开始
+					{firstPost ? firstPost.data.pubDate.getMonth() + 1 : ''} 月开始 ·{' '}
+					<a href="/tags/">按标签浏览 →</a>
 				</span>
 			</div>
 			<PostList posts={posts} />
