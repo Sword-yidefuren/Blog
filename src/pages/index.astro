@@ -132,6 +132,15 @@ const newestPost = posts[0];
 			.hero-meta span[aria-hidden] {
 				opacity: 0.6;
 			}
+			.hero-meta a {
+				color: inherit;
+				text-decoration: none;
+				border-bottom: 1px dashed rgba(34, 211, 238, 60%);
+				transition: color 0.2s ease;
+			}
+			.hero-meta a:hover {
+				color: var(--accent-text);
+			}
 
 			/* ---------- 区块通用 ---------- */
 			.section {
@@ -452,7 +461,7 @@ const newestPost = posts[0];
 									<span aria-hidden="true">·</span>
 								</>
 							)}
-							<span>最近更新 {shortDate(newestPost.data.pubDate)}</span>
+							<a href={`/blog/${newestPost.id}/`} title={newestPost.data.title}>最近更新 {shortDate(newestPost.data.pubDate)}</a>
 						</p>
 					)
 				}
@@ -540,13 +549,13 @@ const newestPost = posts[0];
 					</div>
 					<div>
 						<dt>在找</dt>
-						<dd>一份 AI 开发方向的实习</dd>
+						<dd>在找实习，优先考虑 AI 开发，前后端也在投</dd>
 					</div>
 				</dl>
 			</section>
 
 			<p class="closing">
-				<a href="/blog/">康一康</a>
+				<a href="/now/">康一康</a>
 			</p>
 		</main>
 		<Footer />
