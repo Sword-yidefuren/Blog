@@ -1,0 +1,237 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+import { fetchProjectMeta, PROJECTS } from '../data/projects';
+
+const allProjects = await Promise.all(PROJECTS.map(fetchProjectMeta));
+const soloProjects = allProjects.filter((p) => p.category === 'solo');
+const collabProjects = allProjects.filter((p) => p.category === 'collab');
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<BaseHead
+			title={`作品 | ${SITE_TITLE}`}
+			description="独立开发与参与开发过的项目：记账本、QQ 机器人、个人博客与声音可视化。"
+		/>
+		<style>
+			main {
+				width: 820px;
+				max-width: calc(100% - 2em);
+				margin: auto;
+				padding: 3em 1em 4em;
+			}
+			.list-head {
+				display: flex;
+				align-items: baseline;
+				justify-content: space-between;
+				gap: 1em;
+				margin: 0 0 1.2em;
+				padding-bottom: 0.75em;
+				border-bottom: 1px solid rgb(var(--gray-light));
+			}
+			.list-head h1 {
+				margin: 0;
+				font-size: 1.02em;
+				font-weight: 700;
+				letter-spacing: 0.04em;
+			}
+			.list-head span {
+				color: rgb(var(--gray));
+				font-size: 0.84em;
+			}
+			.lede {
+				margin: 0 0 2.2em;
+				color: rgb(var(--gray));
+				font-size: 0.94em;
+				line-height: 1.7;
+			}
+			h2 {
+				display: flex;
+				align-items: center;
+				margin: 2.6em 0 1em;
+				padding-bottom: 0.65em;
+				border-bottom: 1px solid rgb(var(--gray-light));
+				font-size: 1.02em;
+				letter-spacing: 0.04em;
+			}
+			h2::before {
+				content: '';
+				width: 3px;
+				height: 0.92em;
+				margin-right: 0.6em;
+				border-radius: 2px;
+				background: var(--accent);
+			}
+			.grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+				gap: 1em;
+				margin: 0;
+				padding: 0;
+				list-style: none;
+			}
+			.card {
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+				gap: 0.9em;
+				padding: 1.25em 1.35em;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 12px;
+				background: rgb(var(--header-bg));
+				transition:
+					border-color 0.2s ease,
+					box-shadow 0.2s ease;
+			}
+			.card:hover {
+				border-color: var(--accent);
+				box-shadow: 0 8px 22px rgba(var(--gray), 12%);
+			}
+			.card-head {
+				display: flex;
+				align-items: baseline;
+				justify-content: space-between;
+				gap: 0.7em;
+				margin-bottom: 0.45em;
+			}
+			.card-title {
+				color: rgb(var(--black));
+				font-size: 1.08em;
+				font-weight: 700;
+			}
+			.card-role {
+				color: var(--accent-text);
+				font-size: 0.78em;
+				white-space: nowrap;
+			}
+			.card-desc {
+				margin: 0;
+				color: rgb(var(--gray-dark));
+				font-size: 0.9em;
+				line-height: 1.65;
+			}
+			.card-foot {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				justify-content: space-between;
+				gap: 0.6em 1em;
+				padding-top: 0.7em;
+				border-top: 1px dashed rgba(var(--gray), 22%);
+				font-size: 0.82em;
+			}
+			.card-meta {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.45em;
+				color: rgb(var(--gray));
+				font-variant-numeric: tabular-nums;
+			}
+			.card-links {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.8em;
+			}
+			.card-links a {
+				text-decoration: none;
+				border-bottom: 1px dashed rgba(34, 211, 238, 60%);
+			}
+			@media (max-width: 720px) {
+				main {
+					padding: 2em 1em 3em;
+				}
+				.grid {
+					grid-template-columns: 1fr;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main id="main" tabindex="-1">
+			<div class="list-head">
+				<h1>作品</h1>
+				<span>{allProjects.length} 个项目 · 仓库信息构建时自动同步</span>
+			</div>
+			<p class="lede">
+				挑了几个自己写过或参与过的项目放在这里。项目介绍和负责的部分手动维护，语言、Star 与更新时间构建时从 GitHub 读取。
+			</p>
+
+			<h2>独立开发</h2>
+			<ul class="grid">
+				{
+					soloProjects.map((p) => (
+						<li class="card">
+							<div>
+								<div class="card-head">
+									<span class="card-title">{p.title}</span>
+									<span class="card-role">{p.role}</span>
+								</div>
+								<p class="card-desc">{p.summary}</p>
+							</div>
+							<div class="card-foot">
+								<span class="card-meta">
+									<span>{p.lang}</span>
+									{p.stars > 0 && (
+										<>
+											<span aria-hidden="true">·</span>
+											<span>★ {p.stars}</span>
+										</>
+									)}
+									<span aria-hidden="true">·</span>
+									<span>更新于 {p.updated}</span>
+								</span>
+								<span class="card-links">
+									{p.articleHref && <a href={p.articleHref}>{p.articleLabel} →</a>}
+									<a href={p.repoUrl} target="_blank" rel="noreferrer">
+										GitHub →
+									</a>
+								</span>
+							</div>
+						</li>
+					))
+				}
+			</ul>
+
+			<h2>参与开发</h2>
+			<ul class="grid">
+				{
+					collabProjects.map((p) => (
+						<li class="card">
+							<div>
+								<div class="card-head">
+									<span class="card-title">{p.title}</span>
+									<span class="card-role">{p.role}</span>
+								</div>
+								<p class="card-desc">{p.summary}</p>
+							</div>
+							<div class="card-foot">
+								<span class="card-meta">
+									<span>{p.lang}</span>
+									{p.stars > 0 && (
+										<>
+											<span aria-hidden="true">·</span>
+											<span>★ {p.stars}</span>
+										</>
+									)}
+									<span aria-hidden="true">·</span>
+									<span>更新于 {p.updated}</span>
+								</span>
+								<span class="card-links">
+									<a href={p.repoUrl} target="_blank" rel="noreferrer">
+										GitHub →
+									</a>
+								</span>
+							</div>
+						</li>
+					))
+				}
+			</ul>
+		</main>
+		<Footer />
+	</body>
+</html>

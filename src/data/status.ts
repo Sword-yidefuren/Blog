@@ -5,7 +5,7 @@ export const STATUS = {
 	education: '计算机科学与技术 · 大二在读',
 	educationShort: '计算机科学与技术 · 大二',
 	work: '深圳 · 实习中',
-	jobSeeking: '在找实习，优先考虑 AI 开发，前后端也在投',
+	jobSeeking: '下一段实习想找 AI 开发',
 	github: 'https://github.com/Sword-yidefuren',
 	githubHandle: 'Sword-yidefuren',
 	email: 'lijianrui06@outlook.com',
