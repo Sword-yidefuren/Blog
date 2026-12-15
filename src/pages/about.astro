@@ -3,8 +3,7 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { SITE_TITLE } from '../consts';
-
-const email = 'lijianrui06@outlook.com';
+import { STATUS } from '../data/status';
 
 // 时间线素材来自《我的大学规划》那篇，月份由作者本人确认
 const timeline = [
@@ -42,8 +41,51 @@ const timeline = [
 	},
 	{
 		when: '2026.10',
-		what: '开始把这个站一点点改成自己的样子：首页、目录、图标、分享卡。',
+		what: '开始把这个站一点点改成自己的样子：首页、目录、图标、分享卡，还有住在电脑里的 QQ 机器人「大肥鱼」。',
+	},
+	{
+		when: '2026.12',
+		what: '继续边实习边往 AI 开发方向深挖，把博客的形象、专题和作品整理成长期档案。',
 		now: true,
+	},
+];
+
+const skills = [
+	{
+		group: 'AI 应用与工作流',
+		items: 'LLM 接口接入（DeepSeek 等）、角色人格与记忆设计、AI 辅助编程工作流',
+	},
+	{
+		group: '前端与跨端',
+		items: 'Astro 静态站点、HTML / CSS / TypeScript、Flutter（独立开发记账本）',
+	},
+	{
+		group: '后端与运维基础',
+		items: 'Node.js / Python 基础接口、Cloudflare Pages + D1 部署、HTTPS 与服务守护',
+	},
+];
+
+const featuredWorks = [
+	{
+		name: 'Sword 的桃源（本博客）',
+		role: '独立开发',
+		desc: '基于 Astro 7 + Cloudflare Pages + D1 构建的个人静态博客，自己设计了深浅色主题、阅读统计与 24 节气/节日形象系统。',
+		links: [{ label: '搭建记录', href: '/blog/2026-10-27/' }],
+	},
+	{
+		name: '大肥鱼（QQ 机器人）',
+		role: '独立开发',
+		desc: '住在本地电脑里的 DeepSeek QQ 机器人，写了人设、上下文记忆与主动发消息机制。',
+		links: [
+			{ label: '蓝色大肥鱼', href: '/blog/2026-11-03/' },
+			{ label: '我住在他的电脑里', href: '/blog/2026-11-05/' },
+		],
+	},
+	{
+		name: '更多独立与参与项目',
+		role: '持续更新',
+		desc: 'Flutter 记账本，以及参与开发的「看得见的声音」等项目正在整理成独立作品页。',
+		links: [{ label: '先看 GitHub 仓库', href: STATUS.github, external: true }],
 	},
 ];
 ---
@@ -72,6 +114,10 @@ const timeline = [
 				flex: none;
 				width: 104px;
 				height: 104px;
+				object-fit: contain;
+			}
+			:global([data-theme='dark']) .avatar {
+				filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.35));
 			}
 			h1 {
 				margin: 0 0 0.4em;
@@ -111,6 +157,80 @@ const timeline = [
 				margin-right: 0.6em;
 				border-radius: 2px;
 				background: var(--accent);
+			}
+			/* 技术能力 */
+			.skills {
+				display: grid;
+				gap: 0.9em;
+				margin: 1.4em 0 0;
+				padding: 0;
+				list-style: none;
+			}
+			.skills li {
+				display: grid;
+				grid-template-columns: 9.5em 1fr;
+				gap: 0.4em 1.2em;
+				padding: 0.7em 0;
+				border-bottom: 1px dashed rgba(var(--gray), 22%);
+			}
+			.skills li:last-child {
+				border-bottom: none;
+			}
+			.skill-group {
+				color: rgb(var(--black));
+				font-weight: 700;
+				font-size: 0.92em;
+			}
+			.skill-items {
+				color: rgb(var(--gray-dark));
+				font-size: 0.92em;
+				line-height: 1.65;
+			}
+			/* 代表作品 */
+			.works {
+				display: grid;
+				gap: 0.9em;
+				margin: 1.4em 0 0;
+				padding: 0;
+				list-style: none;
+			}
+			.work-card {
+				padding: 1.1em 1.2em;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 12px;
+				background: rgb(var(--header-bg));
+			}
+			.work-head {
+				display: flex;
+				align-items: baseline;
+				justify-content: space-between;
+				gap: 0.8em;
+				margin-bottom: 0.45em;
+			}
+			.work-name {
+				color: rgb(var(--black));
+				font-weight: 700;
+			}
+			.work-role {
+				color: var(--accent-text);
+				font-size: 0.78em;
+				white-space: nowrap;
+			}
+			.work-desc {
+				margin: 0 0 0.7em;
+				color: rgb(var(--gray-dark));
+				font-size: 0.9em;
+				line-height: 1.65;
+			}
+			.work-links {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.8em;
+				font-size: 0.84em;
+			}
+			.work-links a {
+				text-decoration: none;
+				border-bottom: 1px dashed rgba(34, 211, 238, 60%);
 			}
 			/* 时间线：左时间、右一句，中间细线 + 圆点 */
 			.timeline {
@@ -154,6 +274,13 @@ const timeline = [
 			.what {
 				color: rgb(var(--gray-dark));
 				line-height: 1.7;
+			}
+			.now-link {
+				margin-top: 1.2em;
+			}
+			.now-link a {
+				text-decoration: none;
+				border-bottom: 1px dashed rgba(34, 211, 238, 60%);
 			}
 			.contact {
 				display: grid;
@@ -208,6 +335,10 @@ const timeline = [
 					width: 76px;
 					height: 76px;
 				}
+				.skills li {
+					grid-template-columns: 1fr;
+					gap: 0.2em;
+				}
 				.timeline li {
 					grid-template-columns: 1fr;
 					gap: 0.15em;
@@ -226,15 +357,15 @@ const timeline = [
 		<Header />
 		<main id="main" tabindex="-1">
 			<div class="intro">
-				<img class="avatar" src="/favicon-line-192.png" alt="Sword 的线条小人" width="104" height="104" />
+				<img class="avatar" src="/images/sword/default.webp" alt="Sword 的线条小人" width="104" height="104" />
 				<div>
 					<h1>Sword</h1>
 					<p class="meta">
-						<span>计算机科学与技术 · 大二在读</span>
+						<span>{STATUS.education}</span>
 						<span aria-hidden="true">·</span>
-						<span>深圳 · 实习中</span>
+						<span>{STATUS.work}</span>
 						<span aria-hidden="true">·</span>
-						<span>在找实习，优先考虑 AI 开发，前后端也在投</span>
+						<span>{STATUS.jobSeeking}</span>
 					</p>
 				</div>
 			</div>
@@ -244,6 +375,44 @@ const timeline = [
 				为什么要做这个站？说得直白点，是有点虚荣心：想让别人看到我写的东西、看到我学过什么、看到我在过什么日子。但也不全是——我更想给自己留一份记录，看我这个人是怎么一点点长起来的。
 			</p>
 			<p>所以我把它当成一个长期的东西来做。写得慢，但会一直写；改得细，但都改给自己觉得舒服的样子。</p>
+
+			<h2>技术能力</h2>
+			<ul class="skills">
+				{
+					skills.map((s) => (
+						<li>
+							<span class="skill-group">{s.group}</span>
+							<span class="skill-items">{s.items}</span>
+						</li>
+					))
+				}
+			</ul>
+
+			<h2>代表作品</h2>
+			<ul class="works">
+				{
+					featuredWorks.map((w) => (
+						<li class="work-card">
+							<div class="work-head">
+								<span class="work-name">{w.name}</span>
+								<span class="work-role">{w.role}</span>
+							</div>
+							<p class="work-desc">{w.desc}</p>
+							<div class="work-links">
+								{w.links.map((l) => (
+									<a
+										href={l.href}
+										target={l.external ? '_blank' : undefined}
+										rel={l.external ? 'noreferrer' : undefined}
+									>
+										{l.label} →
+									</a>
+								))}
+							</div>
+						</li>
+					))
+				}
+			</ul>
 
 			<h2>这两年，大概是这么走过来的</h2>
 			<ul class="timeline">
@@ -257,16 +426,16 @@ const timeline = [
 				}
 			</ul>
 
-			<h2>现在</h2>
-			<p>
-				白天在公司做网页部署和软件开发，晚上回来补课、写点东西。技术上还差得远，但至少知道每天该往哪儿使劲了。
+			<h2>现在与联系</h2>
+			<p class="now-link">
+				白天在公司做网页部署和软件开发，晚上回来补课、写点东西。想看我最近具体在忙什么、在学什么，可以直接看 <a href="/now/">现在</a>。
 			</p>
 			<p>如果你想聊聊，或者有实习机会，可以直接找我。</p>
 			<div class="contact">
-				<a href="https://github.com/Sword-yidefuren" target="_blank" rel="noreferrer">
-					GitHub · Sword-yidefuren
+				<a href={STATUS.github} target="_blank" rel="noreferrer">
+					GitHub · {STATUS.githubHandle}
 				</a>
-				<a href={`mailto:${email}`}>{email}</a>
+				<a href={`mailto:${STATUS.email}`}>{STATUS.email}</a>
 				<button type="button" data-copy="2281567400" title="点击复制 QQ 号">QQ · 2281567400</button>
 				<button type="button" data-copy="jr482453001" title="点击复制微信号">微信 · jr482453001</button>
 			</div>
@@ -303,4 +472,3 @@ const timeline = [
 		</script>
 	</body>
 </html>
-

@@ -3,6 +3,7 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { SITE_TITLE } from '../consts';
+import { STATUS } from '../data/status';
 
 const updated = '2026-11-26';
 ---
@@ -106,7 +107,7 @@ const updated = '2026-11-26';
 
 			<h2>在找什么</h2>
 			<ul>
-				<li>在找实习，优先考虑 AI 开发，前后端也在投。</li>
+				<li>{STATUS.jobSeeking}。</li>
 				<li>找能一起做东西的人：同学、网友、校外的都行。</li>
 			</ul>
 

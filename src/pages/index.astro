@@ -4,6 +4,7 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { STATUS } from '../data/status';
 import { resolveMascot } from '../data/sword-mascot';
 
 const mascot = resolveMascot();
@@ -584,15 +585,15 @@ const newestPost = posts[0];
 				<dl>
 					<div>
 						<dt>在读</dt>
-						<dd>计算机科学与技术 · 大二</dd>
+						<dd>{STATUS.educationShort}</dd>
 					</div>
 					<div>
 						<dt>在干</dt>
-						<dd>深圳 · 实习中</dd>
+						<dd>{STATUS.work}</dd>
 					</div>
 					<div>
 						<dt>在找</dt>
-						<dd>在找实习，优先考虑 AI 开发，前后端也在投</dd>
+						<dd>{STATUS.jobSeeking}</dd>
 					</div>
 				</dl>
 			</section>
