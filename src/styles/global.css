@@ -178,6 +178,20 @@ figure {
 	margin: 2em 0;
 	text-align: center;
 }
+.figure-pair {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1em;
+	margin: 2em 0;
+	align-items: start;
+}
+.figure-pair figure {
+	margin: 0;
+}
+.figure-pair img {
+	width: 100%;
+	height: auto;
+}
 figcaption {
 	margin-top: 0.6em;
 	color: rgb(var(--gray));
