@@ -563,12 +563,19 @@ html.lightbox-open {
 		transform 0.28s cubic-bezier(0.2, 0.8, 0.3, 1);
 }
 .back-to-top .bt-arrow {
-	font-size: 1rem;
+	display: grid;
+	place-items: center;
 	line-height: 1;
+}
+.back-to-top .bt-arrow svg {
+	width: 18px;
+	height: 18px;
+	display: block;
 }
 .back-to-top .bt-whale {
 	width: 100%;
 	height: 100%;
+	object-fit: cover;
 	opacity: 0;
 	transform: scale(0.7);
 }
@@ -590,7 +597,32 @@ html.lightbox-open {
 }
 .back-to-top.is-whale .bt-whale {
 	opacity: 1;
-	transform: scale(1);
+	/* 素材图里的圆形圆心略偏下（顶部约 16px 黑边），轻微上移并放大贴合圆框 */
+	transform: translateY(-2.8%) scale(1.09);
+}
+@media (max-width: 720px) {
+	.back-to-top {
+		right: 0.75em;
+		bottom: calc(0.9em + env(safe-area-inset-bottom, 0px));
+		width: 2.4em;
+		height: 2.4em;
+	}
+	.back-to-top .bt-arrow svg {
+		width: 17px;
+		height: 17px;
+	}
+	.back-to-top.show {
+		opacity: 0.72;
+	}
+	.back-to-top.show.is-whale {
+		width: 3.6em;
+		height: 3.6em;
+		opacity: 0.84;
+	}
+	.back-to-top.show:active,
+	.back-to-top.show:focus-visible {
+		opacity: 1;
+	}
 }
 @media (prefers-reduced-motion: reduce) {
 	.back-to-top,

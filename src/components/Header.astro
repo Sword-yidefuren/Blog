@@ -209,9 +209,18 @@ import HeaderLink from './HeaderLink.astro';
 </style>
 <script>
 	const root = document.documentElement;
-	document.querySelector('.theme-toggle')?.addEventListener('click', () => {
+	const themeBtn = document.querySelector('.theme-toggle');
+	const syncThemeBtnLabel = () => {
+		if (!themeBtn) return;
+		const label = root.dataset.theme === 'dark' ? '切换浅色模式' : '切换深色模式';
+		themeBtn.setAttribute('aria-label', label);
+		themeBtn.setAttribute('title', label);
+	};
+	syncThemeBtnLabel();
+	themeBtn?.addEventListener('click', () => {
 		const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
 		root.dataset.theme = theme;
+		syncThemeBtnLabel();
 		try {
 			localStorage.setItem('theme', theme);
 		} catch {
