@@ -1,11 +1,19 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { SITE_TITLE } from '../consts';
 import { STATUS } from '../data/status';
 
-const updated = '2026-11-26';
+const updated = '2026-12-20';
+
+const latestPost = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+)[0];
+
+const formatYmd = (date: Date) =>
+	`${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 ---
 
 <!doctype html>
@@ -13,7 +21,7 @@ const updated = '2026-11-26';
 	<head>
 		<BaseHead
 			title={`现在 | ${SITE_TITLE}`}
-			description="此刻在做什么、在学什么、在找什么——大概每季度更新一次"
+			description="此刻在做什么、在学什么、在找什么。"
 		/>
 		<style>
 			main {
@@ -29,9 +37,10 @@ const updated = '2026-11-26';
 				letter-spacing: -0.02em;
 			}
 			.meta {
-				margin: 0 0 2.4em;
+				margin: 0 0 2em;
 				color: rgb(var(--gray));
 				font-size: 0.86em;
+				font-variant-numeric: tabular-nums;
 			}
 			p {
 				margin: 0 0 1.2em;
@@ -40,11 +49,14 @@ const updated = '2026-11-26';
 			h2 {
 				display: flex;
 				align-items: center;
-				margin: 2.6em 0 0.8em;
+				margin: 2.5em 0 0.8em;
 				padding-bottom: 0.7em;
 				border-bottom: 1px solid rgb(var(--gray-light));
 				font-size: 1.02em;
 				letter-spacing: 0.04em;
+			}
+			h2:first-of-type {
+				margin-top: 1.6em;
 			}
 			h2::before {
 				content: '';
@@ -65,16 +77,165 @@ const updated = '2026-11-26';
 			li::marker {
 				color: var(--accent);
 			}
-			.note {
-				margin-top: 2.4em;
-				padding-top: 1.2em;
-				border-top: 1px solid rgb(var(--gray-light));
+			/* 大肥鱼改动对比小卡 */
+			.fish-card {
+				margin: 1.1em 0 0.4em;
+				padding: 1.05em 1.2em;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 12px;
+				background: var(--header-bg);
+			}
+			.fish-head {
+				display: flex;
+				align-items: baseline;
+				justify-content: space-between;
+				gap: 0.8em;
+				margin-bottom: 0.75em;
+			}
+			.fish-title {
+				color: rgb(var(--black));
+				font-size: 0.92em;
+				font-weight: 700;
+			}
+			.fish-link {
+				font-size: 0.82em;
+				text-decoration: none;
+				border-bottom: 1px dashed rgba(34, 211, 238, 60%);
+				white-space: nowrap;
+			}
+			.diff-list {
+				display: grid;
+				gap: 0.65em;
+				margin: 0;
+				padding: 0;
+				list-style: none;
+			}
+			.diff-item {
+				display: grid;
+				grid-template-columns: 3.4em 1fr;
+				gap: 0.3em 0.9em;
+				margin: 0;
+				padding-top: 0.65em;
+				border-top: 1px dashed rgba(var(--gray), 22%);
+				font-size: 0.88em;
+				line-height: 1.65;
+			}
+			.diff-item:first-child {
+				padding-top: 0;
+				border-top: none;
+			}
+			.diff-label {
+				color: var(--accent-text);
+				font-weight: 700;
+				white-space: nowrap;
+			}
+			.diff-body {
+				color: rgb(var(--gray-dark));
+			}
+			.diff-before {
 				color: rgb(var(--gray));
-				font-size: 0.86em;
+			}
+			/* 最近在折腾 / 关注 */
+			.pulse {
+				display: grid;
+				gap: 0.4em;
+				margin: 0.8em 0 0;
+				padding: 0;
+				list-style: none;
+			}
+			.pulse li {
+				display: grid;
+				grid-template-columns: 5.2em 1fr;
+				gap: 0.2em 1em;
+				margin: 0;
+				padding: 0.48em 0;
+				border-bottom: 1px dashed rgba(var(--gray), 20%);
+				font-size: 0.92em;
+				line-height: 1.6;
+			}
+			.pulse li:last-child {
+				border-bottom: none;
+			}
+			.pulse-k {
+				color: rgb(var(--gray));
+				white-space: nowrap;
+			}
+			.pulse-v {
+				color: rgb(var(--gray-dark));
+			}
+			/* 底部自动带出最新一篇 */
+			.latest-head {
+				display: flex;
+				align-items: baseline;
+				justify-content: space-between;
+				gap: 0.8em;
+				margin: 2.5em 0 0.9em;
+				padding-bottom: 0.7em;
+				border-bottom: 1px solid rgb(var(--gray-light));
+			}
+			.latest-head h2 {
+				margin: 0;
+				padding: 0;
+				border: none;
+			}
+			.latest-all {
+				font-size: 0.84em;
+				text-decoration: none;
+				border-bottom: 1px dashed rgba(34, 211, 238, 60%);
+				white-space: nowrap;
+			}
+			.latest-card {
+				display: block;
+				padding: 1.15em 1.25em;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 12px;
+				background: var(--header-bg);
+				text-decoration: none;
+				transition:
+					border-color 0.2s ease,
+					box-shadow 0.2s ease;
+			}
+			.latest-card:hover {
+				border-color: var(--accent);
+				box-shadow: 0 8px 22px rgba(var(--gray), 12%);
+			}
+			.latest-meta {
+				display: flex;
+				align-items: center;
+				gap: 0.5em;
+				margin-bottom: 0.4em;
+				color: rgb(var(--gray));
+				font-size: 0.8em;
+				font-variant-numeric: tabular-nums;
+			}
+			.latest-tag {
+				color: var(--accent-text);
+			}
+			.latest-title {
+				display: block;
+				margin: 0 0 0.35em;
+				color: rgb(var(--black));
+				font-size: 1.06em;
+				font-weight: 700;
+				line-height: 1.4;
+			}
+			.latest-desc {
+				margin: 0;
+				color: rgb(var(--gray-dark));
+				font-size: 0.88em;
+				line-height: 1.65;
 			}
 			@media (max-width: 720px) {
 				main {
 					padding: 2.4em 1em 3em;
+				}
+				.diff-item {
+					grid-template-columns: 1fr;
+					gap: 0.15em;
+				}
+				.pulse li {
+					grid-template-columns: 1fr;
+					gap: 0.1em;
 				}
 			}
 		</style>
@@ -83,11 +244,7 @@ const updated = '2026-11-26';
 		<Header />
 		<main id="main" tabindex="-1">
 			<h1>现在</h1>
-			<p class="meta">最后更新 {updated} · 想到就改，不改说明没变</p>
-
-			<p>
-				这一页回答一个问题：如果此刻想找我，我们在聊的是同一件事吗。写得短，是因为想不清楚的事不该写上来。
-			</p>
+			<p class="meta">最后更新 {updated}</p>
 
 			<h2>在做什么</h2>
 			<ul>
@@ -97,6 +254,27 @@ const updated = '2026-11-26';
 				</li>
 				<li>写这个博客。想清楚一件事就写下来，顺手把站点也改一改。</li>
 			</ul>
+
+			<div class="fish-card">
+				<div class="fish-head">
+					<span class="fish-title">顺手记一笔「大肥鱼」的两次改动</span>
+					<a class="fish-link" href="/blog/2026-11-05/">听她自己讲 →</a>
+				</div>
+				<ul class="diff-list">
+					<li class="diff-item">
+						<span class="diff-label">记性</span>
+						<span class="diff-body">
+							<span class="diff-before">以前聊完就忘（今天说想吃烤肉，明天问烤肉是什么）</span> → 把记忆搬回本地机器后，能记住作息、偏好和踩过的雷（比如绝不用阴阳怪气的黄豆表情）。
+						</span>
+					</li>
+					<li class="diff-item">
+						<span class="diff-label">人设</span>
+						<span class="diff-body">
+							<span class="diff-before">默认像标准客服工具</span> → 说明书第一行改写成「你不是助手」并反复调过几轮后，才有了凌晨一点催睡、面试过了先说「真的假的，两碗 token 起步」这种自然互动。
+						</span>
+					</li>
+				</ul>
+			</div>
 
 			<h2>在学什么</h2>
 			<ul>
@@ -111,6 +289,22 @@ const updated = '2026-11-26';
 				<li>找能一起做东西的人：同学、网友、校外的都行。</li>
 			</ul>
 
+			<h2>最近在折腾 / 关注</h2>
+			<ul class="pulse">
+				<li>
+					<span class="pulse-k">在折腾</span>
+					<span class="pulse-v">小程序转独立 APP、AI Agent 工作流（Codex / Antigravity）</span>
+				</li>
+				<li>
+					<span class="pulse-k">在看</span>
+					<span class="pulse-v">《洛基1》</span>
+				</li>
+				<li>
+					<span class="pulse-k">在听</span>
+					<span class="pulse-v">《第57次取消发送》</span>
+				</li>
+			</ul>
+
 			<h2>最近信的几件事</h2>
 			<ul>
 				<li>工具不重要，把一件事做完比较重要。</li>
@@ -118,9 +312,31 @@ const updated = '2026-11-26';
 				<li>AI 不会替你想清楚，它只是把你已经想清楚的部分放大。</li>
 			</ul>
 
-			<p class="note">
-				想聊就 QQ 或微信找我，号在<a href="/about">关于页</a>。这个页面最后一次改动是 {updated}，下一个季度我大概会再来改一次。
-			</p>
+			{
+				latestPost && (
+					<>
+						<div class="latest-head">
+							<h2>最近写的一篇</h2>
+							<a class="latest-all" href="/blog/">
+								全部文章 →
+							</a>
+						</div>
+						<a class="latest-card" href={`/blog/${latestPost.id}/`}>
+							<div class="latest-meta">
+								<span>{formatYmd(latestPost.data.pubDate)}</span>
+								{latestPost.data.tags?.[0] && (
+									<>
+										<span aria-hidden="true">·</span>
+										<span class="latest-tag">{latestPost.data.tags[0]}</span>
+									</>
+								)}
+							</div>
+							<span class="latest-title">{latestPost.data.title}</span>
+							<p class="latest-desc">{latestPost.data.description}</p>
+						</a>
+					</>
+				)
+			}
 		</main>
 		<Footer />
 	</body>
