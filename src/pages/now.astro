@@ -163,6 +163,28 @@ const formatYmd = (date: Date) =>
 			.pulse-v {
 				color: rgb(var(--gray-dark));
 			}
+			.pulse-link {
+				color: var(--accent-text);
+				text-decoration: none;
+				border-bottom: 1px dashed rgba(34, 211, 238, 60%);
+				padding-bottom: 1px;
+				transition: border-color 0.2s ease;
+			}
+			.pulse-link:hover {
+				border-bottom-style: solid;
+				border-bottom-color: var(--accent);
+			}
+			.pulse-ext {
+				display: inline-block;
+				margin-left: 0.2em;
+				font-size: 0.82em;
+				opacity: 0.8;
+			}
+			.pulse-note {
+				margin-left: 0.55em;
+				font-size: 0.86em;
+				color: rgb(var(--gray));
+			}
 			/* 底部自动带出最新一篇 */
 			.latest-head {
 				display: flex;
@@ -301,7 +323,15 @@ const formatYmd = (date: Date) =>
 				</li>
 				<li>
 					<span class="pulse-k">在听</span>
-					<span class="pulse-v">《第57次取消发送》</span>
+					<span class="pulse-v">
+						<a
+							class="pulse-link"
+							href="https://music.163.com/song?id=2692390754"
+							target="_blank"
+							rel="noopener noreferrer"
+							title="在网易云音乐收听：菲菲公主（陆绮菲）《第57次取消发送》"
+						>《第57次取消发送》<span class="pulse-ext" aria-hidden="true">↗</span></a><span class="pulse-note">菲菲公主（陆绮菲）</span>
+					</span>
 				</li>
 			</ul>
 
