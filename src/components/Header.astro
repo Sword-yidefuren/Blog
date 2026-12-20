@@ -108,10 +108,17 @@ import HeaderLink from './HeaderLink.astro';
 		color: var(--nav-link);
 		border-bottom: 4px solid transparent;
 		text-decoration: none;
+		transition: color 0.2s ease;
 	}
+	nav a:hover {
+		color: var(--accent-text);
+	}
+	nav h2 a,
 	nav a.active {
 		color: var(--nav-active);
 		text-decoration: none;
+	}
+	nav a.active {
 		border-bottom-color: var(--accent);
 	}
 	.social-links,

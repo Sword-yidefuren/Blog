@@ -323,8 +323,8 @@ sup a[data-footnote-ref]:hover {
 	--on-accent: #082f33;
 	--tag-border: rgba(34, 211, 238, 50%);
 	--page-bg: #131116;
-	--nav-link: var(--accent-text);
-	--nav-active: var(--accent-text);
+	--nav-link: rgb(214, 219, 229);
+	--nav-active: rgb(232, 236, 244);
 	--black: 232, 236, 244;
 	--gray: 148, 158, 178;
 	--gray-light: 42, 48, 64;
