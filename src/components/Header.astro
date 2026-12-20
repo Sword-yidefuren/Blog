@@ -83,8 +83,11 @@ import HeaderLink from './HeaderLink.astro';
 		position: relative;
 		margin: 0;
 		padding: 0 1em;
-		background: var(--header-bg);
-		box-shadow: 0 2px 8px rgba(var(--black), 5%);
+		background: var(--header-surface);
+		backdrop-filter: blur(12px);
+		box-shadow:
+			0 1px 0 var(--header-border),
+			0 2px 10px rgba(var(--black), 4%);
 	}
 	h2 {
 		margin: 0;
@@ -102,11 +105,12 @@ import HeaderLink from './HeaderLink.astro';
 	}
 	nav a {
 		padding: 1em 0.5em;
-		color: var(--black);
+		color: var(--nav-link);
 		border-bottom: 4px solid transparent;
 		text-decoration: none;
 	}
 	nav a.active {
+		color: var(--nav-active);
 		text-decoration: none;
 		border-bottom-color: var(--accent);
 	}

@@ -5,18 +5,27 @@
  */
 
 :root {
-	--accent: #22d3ee;
-	--accent-dark: #0891b2;
+	--accent: #0891b2;
+	--accent-dark: #0e7490;
 	--accent-text: #0e7490;
-	--black: 15, 18, 25;
-	--gray: 96, 115, 159;
-	--gray-light: 229, 233, 240;
-	--gray-dark: 34, 41, 57;
-	--gray-gradient: rgba(var(--gray-light), 50%), #fff;
+	--on-accent: #ffffff;
+	--tag-border: rgba(8, 145, 178, 36%);
+	--page-bg: #f4f3f9;
+	--nav-link: rgb(48, 45, 64);
+	--nav-active: rgb(24, 22, 34);
+	--black: 24, 22, 34;
+	--gray: 100, 96, 120;
+	--gray-light: 226, 223, 236;
+	--gray-dark: 48, 45, 64;
+	--gray-gradient: rgba(226, 223, 236, 45%), #f4f3f9;
 	--header-bg: #ffffff;
+	--header-surface: rgba(255, 255, 255, 78%);
+	--header-border: rgba(139, 132, 168, 16%);
+	--card-bg: rgba(255, 255, 255, 86%);
+	--card-shadow: 0 2px 10px rgba(24, 22, 34, 4%);
 	--box-shadow:
-		0 2px 6px rgba(var(--gray), 25%), 0 8px 24px rgba(var(--gray), 33%),
-		0 16px 32px rgba(var(--gray), 33%);
+		0 2px 6px rgba(24, 22, 34, 7%), 0 8px 24px rgba(24, 22, 34, 9%),
+		0 16px 32px rgba(24, 22, 34, 8%);
 	/* 让原生滚动条、表单控件跟着主题走 */
 	color-scheme: light;
 }
@@ -25,12 +34,12 @@ body {
 	margin: 0;
 	padding: 0;
 	text-align: left;
-	/* 极简背景：冷白底 + 顶部青紫双光晕 + 底部轻雾（能看出质感，但不抢字） */
-	background-color: #fbfcfd;
+	/* 晨雾星云（深色星云紫的日间姐妹色）：柔雾紫白底 + 顶部紫青双光晕 + 底部轻紫回光 */
+	background-color: var(--page-bg);
 	background-image:
-		radial-gradient(70em 34em at 12% -12%, rgba(34, 211, 238, 12%), transparent 58%),
-		radial-gradient(60em 30em at 92% -18%, rgba(180, 141, 245, 10%), transparent 60%),
-		radial-gradient(50em 26em at 50% 108%, rgba(34, 211, 238, 5%), transparent 65%);
+		radial-gradient(68em 34em at 14% -10%, rgba(167, 139, 250, 20%), transparent 62%),
+		radial-gradient(56em 28em at 88% -14%, rgba(34, 211, 238, 16%), transparent 60%),
+		radial-gradient(48em 26em at 50% 112%, rgba(167, 139, 250, 10%), transparent 66%);
 	background-repeat: no-repeat;
 	word-wrap: break-word;
 	overflow-wrap: break-word;
@@ -309,12 +318,21 @@ sup a[data-footnote-ref]:hover {
 	--accent: #22d3ee;
 	--accent-dark: #67e8f9;
 	--accent-text: #22d3ee;
+	--on-accent: #082f33;
+	--tag-border: rgba(34, 211, 238, 50%);
+	--page-bg: #131116;
+	--nav-link: var(--accent-text);
+	--nav-active: var(--accent-text);
 	--black: 232, 236, 244;
 	--gray: 148, 158, 178;
 	--gray-light: 42, 48, 64;
 	--gray-dark: 214, 219, 229;
 	--gray-gradient: rgba(42, 48, 64, 50%), #131116;
 	--header-bg: #17141c;
+	--header-surface: #17141c;
+	--header-border: transparent;
+	--card-bg: transparent;
+	--card-shadow: none;
 	--box-shadow:
 		0 2px 6px rgba(0, 0, 0, 40%), 0 8px 24px rgba(0, 0, 0, 45%),
 		0 16px 32px rgba(0, 0, 0, 45%);
@@ -356,7 +374,7 @@ html[data-theme='dark'] body {
 	padding: 0.6em 1em;
 	border-radius: 999px;
 	background: var(--accent);
-	color: #082f33;
+	color: var(--on-accent);
 	font-size: 0.9rem;
 	line-height: 1.4;
 	box-shadow: 0 4px 16px rgba(0, 0, 0, 18%);
@@ -383,7 +401,7 @@ html[data-theme='dark'] body {
 .tag {
 	display: inline-block;
 	padding: 0.05em 0.6em;
-	border: 1px solid rgba(34, 211, 238, 50%);
+	border: 1px solid var(--tag-border);
 	border-radius: 999px;
 	color: var(--accent-text);
 	font-size: 0.8em;
@@ -393,7 +411,7 @@ html[data-theme='dark'] body {
 .tag:hover {
 	background: var(--accent);
 	border-color: var(--accent);
-	color: #082f33;
+	color: var(--on-accent);
 }
 
 /* 图片灯箱 */
@@ -483,6 +501,8 @@ html.lightbox-open {
 	padding: 1em;
 	border: 1px solid rgb(var(--gray-light));
 	border-radius: 8px;
+	background: var(--card-bg);
+	box-shadow: var(--card-shadow);
 	text-decoration: none;
 	transition: 0.2s ease;
 }
@@ -551,7 +571,7 @@ html.lightbox-open {
 .back-to-top:hover {
 	background: var(--accent);
 	border-color: var(--accent);
-	color: #082f33;
+	color: var(--on-accent);
 }
 /* 箭头和鲸鱼叠在同一格：到底时箭头缩上去淡出，鲸鱼娘放大淡入 */
 .back-to-top .bt-arrow,

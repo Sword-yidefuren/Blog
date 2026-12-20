@@ -126,18 +126,28 @@ const newestPost = posts[0];
 					color 0.2s ease;
 			}
 			.btn-primary {
-				background: var(--accent);
-				color: #082f33;
+				background: linear-gradient(135deg, #0891b2, #0e7490);
+				color: var(--on-accent);
 				font-weight: 700;
-				box-shadow: 0 6px 18px rgba(34, 211, 238, 22%);
+				box-shadow: 0 6px 18px rgba(8, 145, 178, 24%);
 			}
 			.btn-primary:hover {
-				color: #082f33;
+				color: var(--on-accent);
 				transform: translateY(-1px);
+				box-shadow: 0 10px 24px rgba(8, 145, 178, 32%);
+			}
+			:global([data-theme='dark']) .btn-primary {
+				background: var(--accent);
+				color: #082f33;
+				box-shadow: 0 6px 18px rgba(34, 211, 238, 22%);
+			}
+			:global([data-theme='dark']) .btn-primary:hover {
+				color: #082f33;
 				box-shadow: 0 10px 24px rgba(34, 211, 238, 30%);
 			}
 			.btn-ghost {
 				border-color: rgb(var(--gray-light));
+				background: var(--card-bg);
 				color: rgb(var(--gray-dark));
 			}
 			.btn-ghost:hover {
@@ -318,7 +328,8 @@ const newestPost = posts[0];
 				padding: 1em 1em;
 				border: 1px solid rgb(var(--gray-light));
 				border-radius: 12px;
-				background: rgb(var(--header-bg));
+				background: var(--card-bg);
+				box-shadow: var(--card-shadow);
 				text-decoration: none;
 				transition:
 					transform 0.2s ease,
@@ -361,7 +372,8 @@ const newestPost = posts[0];
 				border: 1px solid rgb(var(--gray-light));
 				border-left: 3px solid var(--accent);
 				border-radius: 10px;
-				background: rgb(var(--header-bg));
+				background: var(--card-bg);
+				box-shadow: var(--card-shadow);
 			}
 			.now h2 {
 				margin: 0 0 0.9em;

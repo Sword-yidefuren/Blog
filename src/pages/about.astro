@@ -198,7 +198,8 @@ const featuredWorks = [
 				padding: 1.1em 1.2em;
 				border: 1px solid rgb(var(--gray-light));
 				border-radius: 12px;
-				background: rgb(var(--header-bg));
+				background: var(--card-bg);
+				box-shadow: var(--card-shadow);
 			}
 			.work-head {
 				display: flex;
@@ -256,12 +257,12 @@ const featuredWorks = [
 				height: 6px;
 				border-radius: 50%;
 				background: rgba(var(--gray), 55%);
-				box-shadow: 0 0 0 3px rgb(var(--header-bg));
+				box-shadow: 0 0 0 3px var(--page-bg);
 			}
 			.timeline li.now::before {
 				background: var(--accent);
 				box-shadow:
-					0 0 0 3px rgb(var(--header-bg)),
+					0 0 0 3px var(--page-bg),
 					0 0 0 6px rgba(34, 211, 238, 18%);
 			}
 			.when {

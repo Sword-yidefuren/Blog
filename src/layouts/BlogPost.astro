@@ -117,7 +117,8 @@ const ogImage = ogFile && existsSync(ogFile) ? `/images/og/${id}.jpg` : undefine
 				padding: 0.7em 1em;
 				border: 1px solid rgb(var(--gray-light));
 				border-radius: 10px;
-				background: rgb(var(--header-bg));
+				background: var(--card-bg);
+				box-shadow: var(--card-shadow);
 			}
 			.toc summary {
 				color: rgb(var(--gray-dark));
