@@ -88,7 +88,7 @@ const newestPost = posts[0];
 				height: 7px;
 				border-radius: 50%;
 				background: var(--accent);
-				box-shadow: 0 0 0 4px rgba(34, 211, 238, 16%);
+				box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 16%);
 			}
 			/* 大标题从中文句换成英文名，字号放大一档才撑得住，字距收紧一点 */
 			h1 {
@@ -126,15 +126,15 @@ const newestPost = posts[0];
 					color 0.2s ease;
 			}
 			.btn-primary {
-				background: linear-gradient(135deg, #0891b2, #0e7490);
+				background: linear-gradient(135deg, #8b5cf6, #6d28d9);
 				color: var(--on-accent);
 				font-weight: 700;
-				box-shadow: 0 6px 18px rgba(8, 145, 178, 24%);
+				box-shadow: 0 6px 18px rgba(124, 58, 237, 24%);
 			}
 			.btn-primary:hover {
 				color: var(--on-accent);
 				transform: translateY(-1px);
-				box-shadow: 0 10px 24px rgba(8, 145, 178, 32%);
+				box-shadow: 0 10px 24px rgba(124, 58, 237, 32%);
 			}
 			:global([data-theme='dark']) .btn-primary {
 				background: var(--accent);
@@ -169,7 +169,7 @@ const newestPost = posts[0];
 			.hero-meta a {
 				color: inherit;
 				text-decoration: none;
-				border-bottom: 1px dashed rgba(34, 211, 238, 60%);
+				border-bottom: 1px dashed rgba(var(--accent-rgb), 55%);
 				transition: color 0.2s ease;
 			}
 			.hero-meta a:hover {
@@ -410,7 +410,7 @@ const newestPost = posts[0];
 			}
 			.closing a {
 				text-decoration: none;
-				border-bottom: 1px dashed rgba(34, 211, 238, 60%);
+				border-bottom: 1px dashed rgba(var(--accent-rgb), 55%);
 			}
 
 			a:focus-visible {

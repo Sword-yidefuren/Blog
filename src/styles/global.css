@@ -5,11 +5,12 @@
  */
 
 :root {
-	--accent: #0891b2;
-	--accent-dark: #0e7490;
-	--accent-text: #0e7490;
+	--accent: #7c3aed;
+	--accent-dark: #6d28d9;
+	--accent-text: #6d28d9;
+	--accent-rgb: 124, 58, 237;
 	--on-accent: #ffffff;
-	--tag-border: rgba(8, 145, 178, 36%);
+	--tag-border: rgba(124, 58, 237, 34%);
 	--page-bg: #f4f3f9;
 	--nav-link: rgb(48, 45, 64);
 	--nav-active: rgb(24, 22, 34);
@@ -88,9 +89,9 @@ a {
 a:hover {
 	color: var(--accent-text);
 }
-/* 选中文字染成淡青；不覆盖文字颜色，深色模式下也不会糊 */
+/* 选中文字染成淡主题色；不覆盖文字颜色，深色模式下也不会糊 */
 ::selection {
-	background: rgba(34, 211, 238, 28%);
+	background: rgba(var(--accent-rgb), 24%);
 }
 /* 键盘焦点：只在键盘操作时出现一圈青边，鼠标点击不打扰 */
 :focus-visible {
@@ -176,7 +177,7 @@ tbody tr:nth-child(even) {
 	background: rgba(var(--gray-light), 28%);
 }
 tbody tr:hover {
-	background: rgba(34, 211, 238, 12%);
+	background: rgba(var(--accent-rgb), 10%);
 }
 img {
 	max-width: 100%;
@@ -263,7 +264,7 @@ sup a[data-footnote-ref] {
 	border-radius: 3px;
 }
 sup a[data-footnote-ref]:hover {
-	background: rgba(34, 211, 238, 22%);
+	background: rgba(var(--accent-rgb), 20%);
 }
 @media (max-width: 720px) {
 	body {
@@ -318,6 +319,7 @@ sup a[data-footnote-ref]:hover {
 	--accent: #22d3ee;
 	--accent-dark: #67e8f9;
 	--accent-text: #22d3ee;
+	--accent-rgb: 34, 211, 238;
 	--on-accent: #082f33;
 	--tag-border: rgba(34, 211, 238, 50%);
 	--page-bg: #131116;
@@ -540,7 +542,7 @@ html.lightbox-open {
 	display: grid;
 	place-items: center;
 	padding: 0;
-	border: 1px solid rgba(34, 211, 238, 40%);
+	border: 1px solid rgba(var(--accent-rgb), 40%);
 	border-radius: 50%;
 	background: var(--header-bg);
 	color: var(--accent-text);
@@ -603,7 +605,7 @@ html.lightbox-open {
 .back-to-top.is-whale {
 	width: 5.5em;
 	height: 5.5em;
-	border-color: rgba(34, 211, 238, 55%);
+	border-color: rgba(var(--accent-rgb), 55%);
 	box-shadow: 0 2px 14px rgba(15, 23, 42, 12%);
 }
 .back-to-top.is-whale:hover {
