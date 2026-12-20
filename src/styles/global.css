@@ -600,7 +600,8 @@ html.lightbox-open {
 	/* 素材图里的圆形圆心略偏下（顶部约 16px 黑边），轻微上移并放大贴合圆框 */
 	transform: translateY(-2.8%) scale(1.09);
 }
-@media (max-width: 720px) {
+/* 正文 750px 两侧至少各留 105px 才放得下桌面 88px 鲸鱼，<=960px（含 768 竖屏平板与手机）统一走缩巧轻透版 */
+@media (max-width: 960px) {
 	.back-to-top {
 		right: 0.75em;
 		bottom: calc(0.9em + env(safe-area-inset-bottom, 0px));
